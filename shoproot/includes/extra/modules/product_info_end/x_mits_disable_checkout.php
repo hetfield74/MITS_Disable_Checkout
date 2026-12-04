@@ -12,10 +12,9 @@
  * --------------------------------------------------------------
  */
 
-if (defined('MODULE_MITS_DISABLE_CHECKOUT_STATUS') && MODULE_MITS_DISABLE_CHECKOUT_STATUS == 'true') {
-  if (mits_check_disable_checkout()) {
-    $info_smarty->clear_assign('ADD_CART_BUTTON_PAYPAL');
-    $info_smarty->clear_assign('PAYPAL_INSTALLMENT');
-    $info_smarty->clear_assign('ADD_CART_BUTTON_EXPRESS');
-  }
+if (mits_check_disable_checkout()) {
+    foreach (array('ADD_CART_BUTTON_PAYPAL', 'PAYPAL_INSTALLMENT', 'ADD_CART_BUTTON_EXPRESS', 'ADD_CART_BUTTON_KLARNA', 'BUTTON_KLARNA') as $mitsDisableCheckoutVariable) {
+        $info_smarty->clear_assign($mitsDisableCheckoutVariable);
+    }
+    unset($mitsDisableCheckoutVariable);
 }

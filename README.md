@@ -65,3 +65,9 @@ Telefon: 0 27 22 - 63 13 63 - Telefax: 0 27 22 - 63 14 00
 E-Mail: <a href="https://www.merz-it-service.de/Kontakt.html">Info(at)MerZ-IT-SerVice.de</a> - Internet: <a href="https://www.merz-it-service.de">www.MerZ-IT-SerVice.de</a>
 
 <hr />
+
+## Checkout-Sperre und laufende Zahlungen
+
+Bei aktivierter Sperre bleiben Warenkorb und Artikelzugang erhalten. Neue PayPal-Zahlungsanforderungen (einschließlich Apple Pay und Google Pay), der alte PayPal-Warenkorb-Einstieg und die Klarna-Express-Payload werden serverseitig unterbunden. Die reguläre Checkout-Sperre bleibt wirksam. Zahlungsrückläufe zu bereits in der Shopdatenbank vorhandenen Bestellungen dürfen nur über die vorgesehenen Rückkehrseiten weiterlaufen, wenn die temporäre Bestellnummer der Kundensitzung tatsächlich dem Kunden und seiner ausgewählten Zahlungsart zugeordnet ist. Es werden keine Zahlungsrückläufe oder Betragsaktualisierungen pauschal gelöscht oder umgeleitet.
+
+Ein vor Aktivierung der Sperre beim Zahlungsdienstleister begonnener Versuch ohne bereits gespeicherte Shopbestellung gilt weiterhin als neue Bestellung. Offene Autorisierungen beim Zahlungsdienstleister vor einer geplanten Sperre kontrollieren; bereits autorisierte oder bezahlte Vorgänge ohne lokale Bestellung müssen separat abgeglichen werden. Individuelle Zahlungsanbieter mit eigenen, den Standard-Checkout umgehenden Bestellendpunkten sind gesondert zu prüfen. Die automatisierten Regressionstests verwenden nachgebildete Bestelldaten und keine echten Zahlungen.

@@ -12,12 +12,10 @@
  * --------------------------------------------------------------
  */
 
-if (defined('MODULE_MITS_DISABLE_CHECKOUT_STATUS') && MODULE_MITS_DISABLE_CHECKOUT_STATUS == 'true') {
-  if (basename($PHP_SELF) == FILENAME_SHOPPING_CART) {
-    if (mits_check_disable_checkout()) {
-      $smarty->assign('BUTTON_CHECKOUT', '');
-      $smarty->clear_assign('BUTTON_PAYPAL');
-      $smarty->clear_assign('ACTIVATE_EXPRESS_LINK');
+if (mits_check_disable_checkout() && basename((string)($PHP_SELF ?? '')) === FILENAME_SHOPPING_CART) {
+    $smarty->assign('BUTTON_CHECKOUT', '');
+    foreach (array('BUTTON_PAYPAL', 'BUTTON_KLARNA', 'BUTTON_CHECKOUT_EXPRESS', 'ACTIVATE_EXPRESS_LINK') as $mitsDisableCheckoutVariable) {
+        $smarty->clear_assign($mitsDisableCheckoutVariable);
     }
-  }
+    unset($mitsDisableCheckoutVariable);
 }

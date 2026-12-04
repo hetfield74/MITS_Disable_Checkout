@@ -12,8 +12,7 @@
  * --------------------------------------------------------------
  */
 
-if (defined('MODULE_MITS_DISABLE_CHECKOUT_STATUS') && MODULE_MITS_DISABLE_CHECKOUT_STATUS == 'true') {
-  if (mits_check_disable_checkout()) {
+if (mits_check_disable_checkout()
+    && !mits_disable_checkout_existing_order((string)($PHP_SELF ?? ''), $_SESSION)) {
     xtc_redirect(xtc_href_link(FILENAME_SHOPPING_CART));
-  }
 }

@@ -1,0 +1,14 @@
+.toggle_cart .toggle_action_2,
+.toggle_cart .toggle_action_3,
+.toggle_cart .toggle_action_4,
+.toggle_cart .toggle_action_5,
+.toggle_cart .toggle_action_6,
+.toggle_cart .toggle_action_7,
+.toggle_cart .toggle_action_8,
+.toggle_cart .br_btn_alternate,
+.apms_nocheckout,
+.shopping_cart .amazon-pay-button,
+.shopping_cart #klarna-express-button,
+.toggle_cart #klarna-express-button {
+    display: none !important;
+}

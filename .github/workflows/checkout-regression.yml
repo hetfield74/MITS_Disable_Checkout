@@ -1,0 +1,25 @@
+name: MITS Disable Checkout compatibility
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.4','8.5','8.6']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - run: find shoproot tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: php -d error_reporting=-1 tests/checkout_regression.php
