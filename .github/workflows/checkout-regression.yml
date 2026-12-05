@@ -23,3 +23,20 @@ jobs:
           coverage: none
       - run: find shoproot tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: php -d error_reporting=-1 tests/checkout_regression.php
+      - name: System module action regression
+        run: |
+          set -e
+          for charset in UTF-8 ISO-8859-15 ISO-8859-1; do
+            for lang in german english; do
+              php -d error_reporting=-1 tests/system_module_regression.php normal true "$charset" "$lang"
+              php -d error_reporting=-1 tests/system_module_regression.php normal false "$charset" "$lang"
+            done
+          done
+          for mode in migration online symlink remove active; do
+            php -d error_reporting=-1 tests/system_module_regression.php "$mode"
+          done
+          for method in update remove custom; do
+            for mode in denied-get denied-token denied-core; do
+              php -d error_reporting=-1 tests/system_module_regression.php "$mode" true UTF-8 german "$method"
+            done
+          done
