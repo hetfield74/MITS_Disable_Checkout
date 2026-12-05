@@ -32,7 +32,7 @@ jobs:
               php -d error_reporting=-1 tests/system_module_regression.php normal false "$charset" "$lang"
             done
           done
-          for mode in migration online symlink remove active; do
+          for mode in migration online symlink remove active live-active; do
             php -d error_reporting=-1 tests/system_module_regression.php "$mode"
           done
           for method in update remove custom; do

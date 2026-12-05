@@ -166,16 +166,21 @@ class mits_disable_checkout
     public function custom(): void
     {
         global $messageStack;
-        if (!$this->checkModuleAction()) {
+        if ($this->enabled || !$this->checkModuleAction()) {
             http_response_code(403);
             exit;
         }
         try {
             $status = $this->readConfig($this->name . '_STATUS');
-            if ($status !== null && $status !== 'false') {
-                http_response_code(403);
-                exit;
-            }
+        } catch (Throwable $e) {
+            $messageStack->add_session(constant($this->name . '_ACTION_FAILED'), 'error');
+            return;
+        }
+        if ($status !== null && $status !== 'false') {
+            http_response_code(403);
+            exit;
+        }
+        try {
             $files = $this->removableFiles();
             if (!$this->deleteConfiguration()) {
                 throw new RuntimeException('Configuration removal failed.');

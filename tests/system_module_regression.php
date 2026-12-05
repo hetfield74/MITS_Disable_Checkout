@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 if (PHP_SAPI !== 'cli') exit(1);
+ob_start();
 $mode = $argv[1] ?? 'normal';
 $csrf = ($argv[2] ?? 'true') === 'true';
 $charset = $argv[3] ?? 'UTF-8';
@@ -130,7 +131,10 @@ check($instance->validate_configuration(['MODULE_OTHER_STATUS'=>'false'])!=='','
 check($instance->validate_configuration([$prefix.'_ENABLE'=>['true']])!=='','Array config value rejected');
 check($instance->validate_configuration([$prefix.'_ENABLE'=>'invalid'])!=='','Unknown config value rejected');
 
-if ($mode==='denied-get'||$mode==='denied-token'||$mode==='denied-core'||$mode==='active') {
+if ($mode==='live-active') {
+    $stored[$prefix.'_STATUS']='true';
+}
+if ($mode==='denied-get'||$mode==='denied-token'||$mode==='denied-core'||$mode==='active'||$mode==='live-active') {
     $method=$argv[5]??'custom';
     if ($mode==='denied-get') $_SERVER['REQUEST_METHOD']='GET';
     if ($mode==='denied-token') $_POST['mits_module_action_csrf']=['invalid'];
